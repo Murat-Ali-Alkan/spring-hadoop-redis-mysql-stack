@@ -1,0 +1,55 @@
+<div th:fragment="detailEmpModal" class="modal fade" id="detailEmpModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title">Employee Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th>Emp No</th>
+                        <td th:text="${emp.empno}"></td>
+                    </tr>
+                    <tr>
+                        <th>Name</th>
+                        <td th:text="${emp.ename}"></td>
+                    </tr>
+                    <tr>
+                        <th>Job</th>
+                        <td th:text="${emp.job}"></td>
+                    </tr>
+                    <tr>
+                        <th>Manager</th>
+                        <td th:text="${emp.managerName}"></td>
+                    </tr>
+                    <tr>
+                        <th>Department</th>
+                        <td th:text="${emp.deptName}"></td>
+                    </tr>
+                    <tr>
+                        <th>Salary</th>
+                        <td th:text="${emp.sal}"></td>
+                    </tr>
+                    <tr>
+                        <th>Comm</th>
+                        <td th:text="${emp.comm}"></td>
+                    </tr>
+                    <tr th:if="${emp.imagePath != null}">
+                        <th>Image</th>
+                        <td><img th:src="${emp.imagePath}" alt="Emp Image" style="width:4cm;"/></td>
+                    </tr>
+                    <tr th:if="${emp.imagePath == null}">
+                        <th>Image</th>
+                        <td><img th:src="@{/images/nophoto.png}" alt="No Image" style="width:4cm;"/></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fa-solid fa-xmark"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

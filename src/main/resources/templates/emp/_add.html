@@ -1,0 +1,64 @@
+<div th:fragment="addEmpModal" class="modal fade" id="addEmpModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form th:action="@{/emp/add}" method="post" enctype="multipart/form-data" th:object="${emp}">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Employee</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="empno" class="form-label">Emp No</label>
+                            <input type="text" id="empno" th:field="*{empno}" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="ename" class="form-label">Emp Name</label>
+                            <input type="text" id="ename" th:field="*{ename}" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="job" class="form-label">Job</label>
+                            <input type="text" id="job" th:field="*{job}" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="managerNo" class="form-label">Manager</label>
+                            <select id="managerNo" th:field="*{managerNo}" class="form-select">
+                                <option value="">-- Select Manager --</option>
+                                <option th:each="manager : ${managers}" th:value="${manager.empno}"
+                                        th:text="${manager.ename} + ' (' + ${manager.empno} + ')'">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="sal" class="form-label">Salary</label>
+                            <input type="number" id="sal" th:field="*{sal}" class="form-control" step="0.01">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="comm" class="form-label">Comm</label>
+                            <input type="number" id="comm" th:field="*{comm}" class="form-control" step="0.01">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="deptNo" class="form-label">Department</label>
+                            <select id="deptNo" th:field="*{deptNo}" class="form-select">
+                                <option value="">-- Select Department --</option>
+                                <option th:each="dept : ${depts}" th:value="${dept.deptno}" th:text="${dept.dname}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="img" class="form-label">Picture</label>
+                            <div class="d-flex align-items-center gap-2">
+                                <img style="width:3cm;" th:src="@{/images/nophoto.png}"/>
+                                <input type="hidden" th:field="*{imagePath}">
+                                <input type="file" id="img" name="img" accept="image/*" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success"><i class="fa-solid fa-save"></i> Save</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

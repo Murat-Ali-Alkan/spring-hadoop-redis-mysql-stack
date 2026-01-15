@@ -1,0 +1,12 @@
+**/.gradle
+**/build
+**/out
+**/.idea
+**/.vscode
+**/.git
+**/.gradle
+gradlew
+gradlew.bat
+gradle/
+bin/
+*.log

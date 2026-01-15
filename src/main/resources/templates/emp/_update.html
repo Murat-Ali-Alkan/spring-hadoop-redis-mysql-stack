@@ -1,0 +1,78 @@
+<div th:fragment="editEmpModal" class="modal fade" id="editEmpModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form th:action="@{/emp/update}" method="post" enctype="multipart/form-data" th:object="${emp}">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title">Update Employee</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label for="empno">Emp No</label>
+                        <input type="text" id="empno" th:field="*{empno}" readonly class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="ename">Emp Name</label>
+                        <input type="text" id="ename" th:field="*{ename}" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="job">Job</label>
+                        <input type="text" id="job" th:field="*{job}" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="managerNo">Manager</label>
+                        <select id="managerNo" th:field="*{managerNo}" class="form-select">
+                            <option value="">-- Select Manager --</option>
+                            <option th:each="manager : ${managers}"
+                                    th:value="${manager.empno}"
+                                    th:text="${manager.ename} + ' (' + ${manager.empno} + ')'">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="hiredate">Hire Date</label>
+                        <input type="text" id="hiredate" th:field="*{hiredate}" readonly class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="sal">Salary</label>
+                        <input type="number" id="sal" th:field="*{sal}" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="comm">Comm</label>
+                        <input type="number" id="comm" th:field="*{comm}" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="deptNo">Department</label>
+                        <select id="deptNo" th:field="*{deptNo}" class="form-select">
+                            <option value="">-- Select Department --</option>
+                            <option th:each="dept : ${depts}"
+                                    th:value="${dept.deptno}"
+                                    th:text="${dept.dname}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="img">Picture</label>
+                        <img style="width:1.5cm; margin-right: 10px;" th:src="${emp.imagePath}"/>
+                        <input type="hidden" th:field="*{imagePath}">
+                        <input type="file" id="img" name="img" accept="image/*" class="form-control">
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-warning">Update</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
